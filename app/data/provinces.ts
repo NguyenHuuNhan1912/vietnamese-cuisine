@@ -1,0 +1,556 @@
+import type { Province } from "~/types";
+
+/**
+ * 34 provincial-level units in force since 1 July 2025
+ * (Nghị quyết 202/2025/QH15 on rearranging provincial administrative units).
+ * `coordinates` and `bbox` are derived from the boundary file shipped in
+ * /public/geo/vn-provinces.geojson (GADM 4.1 level-1, dissolved to the 2025 units),
+ * so the map, the province list and "near me" detection always agree.
+ */
+export const PROVINCES: Province[] = [
+  // ───────────── Miền Bắc ─────────────
+  {
+    id: "ha-noi",
+    slug: "ha-noi",
+    name: "Hà Nội",
+    kind: "thanh-pho",
+    region: "bac",
+    mergedFrom: [],
+    description:
+      "Thủ đô nghìn năm văn hiến, nơi nhiều món ăn đường phố Việt Nam được định hình và gọi tên theo từng con phố.",
+    cuisineNote:
+      "Ẩm thực Hà Nội tinh tế ở sự chừng mực: nước phở trong, chả nướng than hoa, bún thang nhiều thành phần nhưng vị thanh. Người Hà Nội quen ăn đúng món, đúng giờ, đúng quán.",
+    coordinates: [105.727, 21.013],
+    bbox: [105.291, 20.564, 106.02, 21.385],
+    specialtyFoodIds: ["cha-ca-la-vong", "bun-thang", "bun-cha", "ca-phe-trung", "banh-tom-ho-tay", "pho-cuon"],
+    famousFoodIds: ["pho-bo", "bun-dau-mam-tom", "banh-cuon", "xoi-xeo", "bun-oc", "bun-rieu-cua", "nem-ran"],
+  },
+  {
+    id: "hai-phong",
+    slug: "hai-phong",
+    name: "Hải Phòng",
+    kind: "thanh-pho",
+    region: "bac",
+    mergedFrom: ["Hải Phòng", "Hải Dương"],
+    description:
+      "Thành phố cảng với ẩm thực mộc mạc, đậm vị biển; nay bao gồm cả vùng Hải Dương với bánh đậu xanh, bánh gai nổi tiếng.",
+    cuisineNote:
+      "Người Hải Phòng chuộng món nước có cua, ghẹ, hải sản và thích ăn sáng bằng bánh đa cua đỏ. Nem cua bể vuông vức là niềm tự hào của đất Cảng.",
+    coordinates: [106.487, 20.88],
+    bbox: [106.124, 20.12, 107.73, 21.232],
+    specialtyFoodIds: ["banh-da-cua", "nem-cua-be", "banh-dau-xanh", "banh-gai", "cha-ruoi", "vai-thieu"],
+    famousFoodIds: [],
+  },
+  {
+    id: "quang-ninh",
+    slug: "quang-ninh",
+    name: "Quảng Ninh",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Vùng đất của vịnh Hạ Long với nguồn hải sản phong phú quanh năm.",
+    cuisineNote:
+      "Mực tươi giã tay làm chả, sá sùng, ngán và các loại hải sản là thế mạnh của bữa ăn Quảng Ninh.",
+    coordinates: [107.269, 21.194],
+    bbox: [106.441, 20.812, 108.037, 21.665],
+    specialtyFoodIds: ["cha-muc-ha-long"],
+    famousFoodIds: [],
+  },
+  {
+    id: "bac-ninh",
+    slug: "bac-ninh",
+    name: "Bắc Ninh",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Bắc Ninh", "Bắc Giang"],
+    description:
+      "Đất Kinh Bắc của quan họ và lễ hội, nay mở rộng thêm vùng Bắc Giang với vải thiều Lục Ngạn.",
+    cuisineNote:
+      "Bánh phu thê làng Đình Bảng gắn với lễ cưới hỏi truyền thống; nhiều làng nghề bánh, mạch nha vẫn còn giữ nghề.",
+    coordinates: [106.63, 21.361],
+    bbox: [105.881, 20.975, 107.032, 21.626],
+    specialtyFoodIds: ["banh-phu-the", "banh-da-ke", "banh-khuc"],
+    famousFoodIds: [],
+  },
+  {
+    id: "hung-yen",
+    slug: "hung-yen",
+    name: "Hưng Yên",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Hưng Yên", "Thái Bình"],
+    description:
+      "Vùng đồng bằng châu thổ sông Hồng với nhãn lồng, nay gồm cả quê lúa Thái Bình.",
+    cuisineNote:
+      "Bánh cáy làng Nguyễn (Thái Bình cũ) là món quà quê làm từ gạo nếp, gấc, gừng và mạch nha.",
+    coordinates: [106.304, 20.565],
+    bbox: [105.898, 20.24, 106.657, 21.007],
+    specialtyFoodIds: ["banh-cay", "ga-dong-tao"],
+    famousFoodIds: [],
+  },
+  {
+    id: "ninh-binh",
+    slug: "ninh-binh",
+    name: "Ninh Bình",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Ninh Bình", "Hà Nam", "Nam Định"],
+    description:
+      "Cố đô Hoa Lư và Tràng An, nay gồm cả Hà Nam và Nam Định — quê hương của nghề nấu phở.",
+    cuisineNote:
+      "Cơm cháy giòn rụm, cá kho làng Vũ Đại (Hà Nam cũ) kho nhiều giờ trong niêu đất, và phở bò từ những làng phở Nam Định.",
+    coordinates: [106.047, 20.315],
+    bbox: [105.543, 19.938, 106.593, 20.704],
+    specialtyFoodIds: ["com-chay-ninh-binh", "ca-kho-vu-dai", "thit-de", "banh-nhan"],
+    famousFoodIds: ["pho-bo"],
+  },
+  {
+    id: "phu-tho",
+    slug: "phu-tho",
+    name: "Phú Thọ",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Phú Thọ", "Vĩnh Phúc", "Hoà Bình"],
+    description: "Đất Tổ Hùng Vương, nay trải dài tới vùng núi Hoà Bình của người Mường.",
+    cuisineNote:
+      "Vùng núi Hoà Bình cũ có cơm lam nướng ống tre và nhiều món của đồng bào Mường.",
+    coordinates: [105.258, 20.791],
+    bbox: [104.814, 20.306, 105.857, 21.718],
+    specialtyFoodIds: ["com-lam", "banh-chung", "banh-giay", "thit-chua"],
+    famousFoodIds: [],
+  },
+  {
+    id: "thai-nguyen",
+    slug: "thai-nguyen",
+    name: "Thái Nguyên",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Thái Nguyên", "Bắc Kạn"],
+    description: "Thủ phủ chè của miền Bắc, nay mở rộng lên vùng hồ Ba Bể (Bắc Kạn cũ).",
+    cuisineNote:
+      "Chè Tân Cương nổi tiếng với nước xanh, vị chát dịu và hậu ngọt; uống chè là một phần đời sống thường ngày.",
+    coordinates: [105.814, 22.08],
+    bbox: [105.433, 21.326, 106.245, 22.741],
+    specialtyFoodIds: ["che-thai-nguyen", "mien-dong", "banh-chung-den"],
+    famousFoodIds: [],
+  },
+  {
+    id: "tuyen-quang",
+    slug: "tuyen-quang",
+    name: "Tuyên Quang",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Tuyên Quang", "Hà Giang"],
+    description: "Từ Tân Trào lịch sử tới cao nguyên đá Đồng Văn của Hà Giang cũ.",
+    cuisineNote:
+      "Cháo ấu tẩu đắng nhẹ, ăn nóng trong đêm lạnh vùng cao, và thắng cố ở các phiên chợ vùng cao là trải nghiệm khó quên.",
+    coordinates: [105.101, 22.489],
+    bbox: [104.334, 21.506, 105.599, 23.392],
+    specialtyFoodIds: ["chao-au-tau", "thang-co", "men-men"],
+    famousFoodIds: [],
+  },
+  {
+    id: "lao-cai",
+    slug: "lao-cai",
+    name: "Lào Cai",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: ["Lào Cai", "Yên Bái"],
+    description: "Sa Pa, Bắc Hà và ruộng bậc thang Mù Cang Chải (Yên Bái cũ) trong cùng một tỉnh.",
+    cuisineNote:
+      "Thắng cố ngựa ở chợ phiên Bắc Hà, các món nướng và đồ uống ấm nóng giữa sương mù vùng cao.",
+    coordinates: [104.323, 22.031],
+    bbox: [103.531, 21.326, 105.1, 22.844],
+    specialtyFoodIds: ["thang-co", "xoi-ngu-sac"],
+    famousFoodIds: [],
+  },
+  {
+    id: "cao-bang",
+    slug: "cao-bang",
+    name: "Cao Bằng",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Vùng biên viễn với thác Bản Giốc và những thung lũng đá vôi.",
+    cuisineNote:
+      "Bánh cuốn Cao Bằng ăn với nước dùng xương nóng thay vì nước chấm — một nét khác biệt so với bánh cuốn đồng bằng.",
+    coordinates: [106.253, 22.671],
+    bbox: [105.269, 22.357, 106.838, 23.119],
+    specialtyFoodIds: ["banh-cuon"],
+    famousFoodIds: [],
+  },
+  {
+    id: "lang-son",
+    slug: "lang-son",
+    name: "Lạng Sơn",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Xứ Lạng với chợ Đông Kinh, động Tam Thanh và nhiều món ăn của người Tày, Nùng.",
+    cuisineNote:
+      "Vịt quay Lạng Sơn tẩm lá mắc mật, quay trên than hồng cho da giòn, thịt thơm mùi lá rừng.",
+    coordinates: [106.482, 21.835],
+    bbox: [106.095, 21.325, 107.361, 22.462],
+    specialtyFoodIds: ["vit-quay-lang-son", "khau-nhuc"],
+    famousFoodIds: [],
+  },
+  {
+    id: "lai-chau",
+    slug: "lai-chau",
+    name: "Lai Châu",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Vùng núi cao Tây Bắc, nơi có đỉnh Pu Ta Leng và đèo Ô Quy Hồ.",
+    cuisineNote:
+      "Thịt trâu gác bếp, cơm lam và các món nướng của người Thái, Mông là hương vị quen thuộc.",
+    coordinates: [103.265, 22.351],
+    bbox: [102.322, 21.686, 103.985, 22.808],
+    specialtyFoodIds: ["thit-trau-gac-bep", "com-lam"],
+    famousFoodIds: [],
+  },
+  {
+    id: "dien-bien",
+    slug: "dien-bien",
+    name: "Điện Biên",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Cánh đồng Mường Thanh và di tích lịch sử Điện Biên Phủ.",
+    cuisineNote:
+      "Gạo Điện Biên dẻo thơm, cùng thịt trâu gác bếp và cơm lam của đồng bào Thái.",
+    coordinates: [103.235, 21.737],
+    bbox: [102.146, 20.892, 103.599, 22.547],
+    specialtyFoodIds: ["thit-trau-gac-bep", "com-lam"],
+    famousFoodIds: [],
+  },
+  {
+    id: "son-la",
+    slug: "son-la",
+    name: "Sơn La",
+    kind: "tinh",
+    region: "bac",
+    mergedFrom: [],
+    description: "Cao nguyên Mộc Châu với đồi chè, mùa hoa mận và sữa tươi.",
+    cuisineNote:
+      "Thịt trâu gác bếp chấm chẩm chéo, cơm lam và các món của người Thái đen là đặc trưng của vùng.",
+    coordinates: [103.973, 21.295],
+    bbox: [103.225, 20.575, 105.025, 22.025],
+    specialtyFoodIds: ["thit-trau-gac-bep", "com-lam", "pa-pinh-top", "cham-cheo"],
+    famousFoodIds: [],
+  },
+
+  // ───────────── Miền Trung ─────────────
+  {
+    id: "thanh-hoa",
+    slug: "thanh-hoa",
+    name: "Thanh Hoá",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: [],
+    description: "Cửa ngõ Bắc Trung Bộ, nơi có Thành nhà Hồ và biển Sầm Sơn.",
+    cuisineNote:
+      "Nem chua Thanh Hoá gói lá chuối, lên men vừa tới, chua nhẹ và thơm tỏi, ớt — món quà quen của khách đi đường.",
+    coordinates: [105.492, 19.973],
+    bbox: [104.375, 19.287, 106.073, 20.67],
+    specialtyFoodIds: ["nem-chua-thanh-hoa"],
+    famousFoodIds: [],
+  },
+  {
+    id: "nghe-an",
+    slug: "nghe-an",
+    name: "Nghệ An",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: [],
+    description: "Quê hương Chủ tịch Hồ Chí Minh, vùng đất của ví dặm và biển Cửa Lò.",
+    cuisineNote:
+      "Cháo lươn xứ Nghệ đậm vị nghệ, hành, tiêu và ớt, thường ăn kèm bánh mì hoặc bánh đa.",
+    coordinates: [104.947, 19.236],
+    bbox: [103.876, 18.552, 105.805, 19.996],
+    specialtyFoodIds: ["chao-luon", "sup-luon", "cam-vinh"],
+    famousFoodIds: [],
+  },
+  {
+    id: "ha-tinh",
+    slug: "ha-tinh",
+    name: "Hà Tĩnh",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: [],
+    description: "Vùng đất của núi Hồng, sông La và biển Thiên Cầm.",
+    cuisineNote:
+      "Kẹo cu đơ làm từ mật mía, lạc và gừng kẹp giữa hai lớp bánh đa — món quà dẻo thơm của Hà Tĩnh.",
+    coordinates: [105.737, 18.29],
+    bbox: [105.104, 17.914, 106.511, 18.763],
+    specialtyFoodIds: ["keo-cu-do"],
+    famousFoodIds: [],
+  },
+  {
+    id: "quang-tri",
+    slug: "quang-tri",
+    name: "Quảng Trị",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Quảng Trị", "Quảng Bình"],
+    description:
+      "Từ Thành cổ Quảng Trị tới Phong Nha – Kẻ Bàng của Quảng Bình cũ.",
+    cuisineNote:
+      "Cháo canh sợi bột gạo nấu với cá lóc hoặc tôm là món sáng quen thuộc; bánh bột lọc cũng rất phổ biến ở vùng Quảng Bình cũ.",
+    coordinates: [106.823, 16.951],
+    bbox: [105.619, 16.302, 107.389, 18.089],
+    specialtyFoodIds: ["chao-canh", "banh-uot-thit-nuong"],
+    famousFoodIds: ["banh-loc"],
+  },
+  {
+    id: "hue",
+    slug: "hue",
+    name: "Huế",
+    kind: "thanh-pho",
+    region: "trung",
+    mergedFrom: [],
+    description:
+      "Cố đô của triều Nguyễn, thành phố trực thuộc Trung ương từ năm 2025, nổi tiếng với ẩm thực cung đình và dân gian.",
+    cuisineNote:
+      "Huế có cả nghìn món: bún bò cay nồng mùi sả, cơm hến dân dã, những chén bánh bèo, gói bánh nậm, bánh lọc nhỏ xinh và hàng chục loại chè.",
+    coordinates: [107.512, 16.332],
+    bbox: [107.016, 15.995, 108.195, 16.743],
+    specialtyFoodIds: ["bun-bo-hue", "com-hen", "banh-beo", "banh-nam", "banh-loc", "che-hue"],
+    famousFoodIds: ["banh-khoai"],
+  },
+  {
+    id: "da-nang",
+    slug: "da-nang",
+    name: "Đà Nẵng",
+    kind: "thanh-pho",
+    region: "trung",
+    mergedFrom: ["Đà Nẵng", "Quảng Nam"],
+    description:
+      "Thành phố biển năng động, nay bao gồm cả Quảng Nam với phố cổ Hội An và thánh địa Mỹ Sơn.",
+    cuisineNote:
+      "Đất Quảng có mì Quảng ít nước, cao lầu Hội An sợi vàng dai, cơm gà và bánh tráng cuốn thịt heo chấm mắm nêm.",
+    coordinates: [107.968, 15.63],
+    bbox: [107.212, 14.951, 108.739, 16.216],
+    specialtyFoodIds: ["mi-quang", "cao-lau", "com-ga-hoi-an", "banh-trang-cuon-thit-heo", "che-xi-ma", "banh-vac"],
+    famousFoodIds: ["bun-cha-ca", "banh-mi"],
+  },
+  {
+    id: "quang-ngai",
+    slug: "quang-ngai",
+    name: "Quảng Ngãi",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Quảng Ngãi", "Kon Tum"],
+    description:
+      "Từ sông Trà, núi Ấn tới đảo Lý Sơn, nay mở rộng lên cao nguyên Kon Tum.",
+    cuisineNote:
+      "Don — loài nhuyễn thể nhỏ ở sông Trà Khúc — nấu thành món nước ăn sáng chỉ vùng này mới có.",
+    coordinates: [107.992, 14.655],
+    bbox: [107.341, 13.922, 109.128, 15.418],
+    specialtyFoodIds: ["don-quang-ngai", "ca-bong-song-tra"],
+    famousFoodIds: [],
+  },
+  {
+    id: "gia-lai",
+    slug: "gia-lai",
+    name: "Gia Lai",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Gia Lai", "Bình Định"],
+    description:
+      "Trải từ cao nguyên Pleiku xuống biển Quy Nhơn sau khi hợp nhất với Bình Định.",
+    cuisineNote:
+      "Phở khô Gia Lai (phở hai tô) ăn sợi riêng, nước riêng; Bình Định cũ có bánh ít lá gai và bún chả cá Quy Nhơn.",
+    coordinates: [108.439, 13.889],
+    bbox: [107.451, 12.996, 109.299, 14.699],
+    specialtyFoodIds: ["pho-kho-gia-lai", "banh-it-la-gai"],
+    famousFoodIds: ["bun-cha-ca"],
+  },
+  {
+    id: "dak-lak",
+    slug: "dak-lak",
+    name: "Đắk Lắk",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Đắk Lắk", "Phú Yên"],
+    description:
+      "Thủ phủ cà phê Buôn Ma Thuột, nay trải ra tới biển Phú Yên và Gành Đá Đĩa.",
+    cuisineNote:
+      "Cà phê pha phin đậm đặc là nhịp sống thường ngày; cơm lam và các món nướng là hương vị của buôn làng Tây Nguyên.",
+    coordinates: [108.333, 12.728],
+    bbox: [107.488, 12.171, 109.456, 13.683],
+    specialtyFoodIds: ["ca-phe-phin", "sinh-to-bo"],
+    famousFoodIds: ["com-lam"],
+  },
+  {
+    id: "khanh-hoa",
+    slug: "khanh-hoa",
+    name: "Khánh Hoà",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Khánh Hoà", "Ninh Thuận"],
+    description:
+      "Vịnh Nha Trang, Cam Ranh và vùng nắng gió Phan Rang (Ninh Thuận cũ); quản lý quần đảo Trường Sa.",
+    cuisineNote:
+      "Bún sứa, nem nướng Ninh Hoà, bún chả cá Nha Trang và bánh căn Phan Rang làm nên bản đồ ăn sáng của vùng.",
+    coordinates: [108.963, 12.067],
+    bbox: [108.552, 11.307, 109.454, 12.869],
+    specialtyFoodIds: ["bun-sua", "nem-nuong-ninh-hoa", "banh-can", "yen-sao"],
+    famousFoodIds: ["bun-cha-ca"],
+  },
+  {
+    id: "lam-dong",
+    slug: "lam-dong",
+    name: "Lâm Đồng",
+    kind: "tinh",
+    region: "trung",
+    mergedFrom: ["Lâm Đồng", "Đắk Nông", "Bình Thuận"],
+    description:
+      "Từ thành phố sương mù Đà Lạt tới biển Mũi Né, Phan Thiết của Bình Thuận cũ.",
+    cuisineNote:
+      "Khí hậu lạnh khiến món nóng lên ngôi: lẩu gà lá é, bánh căn, bánh tráng nướng trên than hồng bên vỉa hè Đà Lạt.",
+    coordinates: [107.97, 11.673],
+    bbox: [107.207, 10.503, 108.964, 12.812],
+    specialtyFoodIds: ["banh-trang-nuong", "lau-ga-la-e", "sua-dau-nanh", "thanh-long"],
+    famousFoodIds: ["banh-can"],
+  },
+
+  // ───────────── Miền Nam ─────────────
+  {
+    id: "tp-ho-chi-minh",
+    slug: "tp-ho-chi-minh",
+    name: "TP. Hồ Chí Minh",
+    kind: "thanh-pho",
+    region: "nam",
+    mergedFrom: ["TP. Hồ Chí Minh", "Bình Dương", "Bà Rịa – Vũng Tàu"],
+    description:
+      "Đô thị lớn nhất cả nước, nay bao gồm Bình Dương và Bà Rịa – Vũng Tàu, nơi hội tụ ẩm thực của mọi vùng miền.",
+    cuisineNote:
+      "Sài Gòn ăn suốt ngày đêm: cơm tấm sườn bì chả, hủ tiếu, bánh mì, phá lấu, bánh tráng trộn — và bánh khọt ở Vũng Tàu.",
+    coordinates: [106.637, 11.165],
+    bbox: [106.331, 10.324, 107.571, 11.501],
+    specialtyFoodIds: ["com-tam", "banh-mi", "pha-lau", "banh-khot", "hu-tieu", "banh-bao"],
+    famousFoodIds: ["banh-trang-tron", "goi-cuon", "ca-phe-sua-da", "banh-xeo", "bun-mam", "banh-canh-cua"],
+  },
+  {
+    id: "dong-nai",
+    slug: "dong-nai",
+    name: "Đồng Nai",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["Đồng Nai", "Bình Phước"],
+    description:
+      "Vùng công nghiệp sôi động và rừng Nam Cát Tiên, nay gồm cả Bình Phước — thủ phủ hạt điều.",
+    cuisineNote:
+      "Hạt điều rang muối Bình Phước là đặc sản được nhiều người tìm mua làm quà.",
+    coordinates: [106.985, 11.697],
+    bbox: [106.412, 10.589, 107.577, 12.296],
+    specialtyFoodIds: ["hat-dieu", "chom-chom", "sau-rieng"],
+    famousFoodIds: [],
+  },
+  {
+    id: "tay-ninh",
+    slug: "tay-ninh",
+    name: "Tây Ninh",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["Tây Ninh", "Long An"],
+    description:
+      "Núi Bà Đen, Toà Thánh Cao Đài và đồng bằng Long An cũ.",
+    cuisineNote:
+      "Bánh tráng phơi sương và bánh canh Trảng Bàng là cặp đặc sản nổi tiếng; muối tôm Tây Ninh làm nên vị bánh tráng trộn.",
+    coordinates: [106.136, 11.489],
+    bbox: [105.507, 10.4, 106.748, 11.776],
+    specialtyFoodIds: ["banh-trang-phoi-suong", "banh-canh-trang-bang", "lap-xuong", "muoi-tom"],
+    famousFoodIds: ["banh-trang-tron"],
+  },
+  {
+    id: "can-tho",
+    slug: "can-tho",
+    name: "Cần Thơ",
+    kind: "thanh-pho",
+    region: "nam",
+    mergedFrom: ["Cần Thơ", "Sóc Trăng", "Hậu Giang"],
+    description:
+      "Thủ phủ miền Tây với chợ nổi Cái Răng, nay gồm cả Sóc Trăng và Hậu Giang.",
+    cuisineNote:
+      "Lẩu mắm, bánh xèo miền Tây, và từ Sóc Trăng cũ là bún nước lèo, bánh pía mang dấu ấn Khmer và Hoa.",
+    coordinates: [105.757, 9.742],
+    bbox: [105.226, 9.245, 106.3, 10.325],
+    specialtyFoodIds: ["lau-mam", "bun-nuoc-leo", "banh-pia", "canh-chua-ca-loc", "ca-kho-to", "banh-cong"],
+    famousFoodIds: ["banh-xeo", "bun-mam"],
+  },
+  {
+    id: "vinh-long",
+    slug: "vinh-long",
+    name: "Vĩnh Long",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["Vĩnh Long", "Bến Tre", "Trà Vinh"],
+    description:
+      "Miệt vườn sông Tiền, sông Hậu, nay gồm xứ dừa Bến Tre và Trà Vinh.",
+    cuisineNote:
+      "Kẹo dừa Bến Tre và bún nước lèo của người Khmer Trà Vinh là hai hương vị dễ nhớ.",
+    coordinates: [106.315, 9.84],
+    bbox: [105.682, 9.529, 106.79, 10.34],
+    specialtyFoodIds: ["keo-dua", "dua-sap", "ca-tai-tuong-chien-xu", "che-chuoi"],
+    famousFoodIds: ["bun-nuoc-leo"],
+  },
+  {
+    id: "dong-thap",
+    slug: "dong-thap",
+    name: "Đồng Tháp",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["Đồng Tháp", "Tiền Giang"],
+    description:
+      "Đất sen hồng Đồng Tháp Mười, nay gồm cả Tiền Giang với Mỹ Tho và chợ nổi Cái Bè.",
+    cuisineNote:
+      "Hủ tiếu Mỹ Tho sợi dai trong, lẩu cá linh bông điên điển mùa nước nổi và cá lóc nướng trui giữa đồng.",
+    coordinates: [105.784, 10.431],
+    bbox: [105.185, 10.134, 106.822, 10.973],
+    specialtyFoodIds: ["lau-ca-linh", "ca-loc-nuong-trui", "nem-lai-vung", "xoai-cat-hoa-loc", "vu-sua", "che-hat-sen"],
+    famousFoodIds: ["hu-tieu"],
+  },
+  {
+    id: "ca-mau",
+    slug: "ca-mau",
+    name: "Cà Mau",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["Cà Mau", "Bạc Liêu"],
+    description: "Cực Nam Tổ quốc với rừng U Minh, mũi Cà Mau và cánh đồng điện gió Bạc Liêu.",
+    cuisineNote:
+      "Cua Cà Mau chắc thịt nổi tiếng cả nước; bánh tằm cay Bạc Liêu là món ăn chơi đậm vị nước cốt dừa.",
+    coordinates: [105.159, 9.14],
+    bbox: [104.713, 8.561, 105.853, 9.637],
+    specialtyFoodIds: ["cua-ca-mau", "banh-tam-cay", "ba-khia", "banh-cam"],
+    famousFoodIds: [],
+  },
+  {
+    id: "an-giang",
+    slug: "an-giang",
+    name: "An Giang",
+    kind: "tinh",
+    region: "nam",
+    mergedFrom: ["An Giang", "Kiên Giang"],
+    description:
+      "Vùng Bảy Núi, Châu Đốc và — sau khi hợp nhất với Kiên Giang — cả đảo ngọc Phú Quốc.",
+    cuisineNote:
+      "Châu Đốc là thủ phủ mắm cá; bún cá Châu Đốc vàng màu nghệ; Phú Quốc có gỏi cá trích cuốn bánh tráng.",
+    coordinates: [105.036, 10.317],
+    bbox: [103.463, 9.295, 105.574, 10.962],
+    specialtyFoodIds: ["bun-ca-chau-doc", "goi-ca-trich", "nuoc-mam-phu-quoc"],
+    famousFoodIds: ["lau-mam", "lau-ca-linh", "ca-loc-nuong-trui"],
+  },
+];
+
+export const PROVINCE_BY_ID: Record<string, Province> = Object.fromEntries(
+  PROVINCES.map((p) => [p.id, p]),
+);
+
+/** Vietnamese archipelagos, shown on the map with their administering unit. */
+export const ARCHIPELAGOS = [
+  { id: "hoang-sa", name: "Quần đảo Hoàng Sa", provinceId: "da-nang", coordinates: [112.0, 16.5] as [number, number] },
+  { id: "truong-sa", name: "Quần đảo Trường Sa", provinceId: "khanh-hoa", coordinates: [114.2, 9.9] as [number, number] },
+];

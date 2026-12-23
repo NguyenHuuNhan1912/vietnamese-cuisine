@@ -1,15 +1,378 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────
+   Ẩm thực Việt Nam — design tokens
+   Rice-paper neutrals with a soft, fresh matcha green as the
+   main accent, turmeric for warmth, a cool jade "herb" for
+   nature. Flag red is kept only for the flag logo. Colour is
+   used with intent: most of the UI is paper + ink, accents mark
+   actions and moments.
+   ────────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", ui-serif, Georgia, serif;
+
+  --color-paper: #f3f1e7;
+  --color-paper-2: #e9e8d9;
+  --color-paper-3: #dcdcc8;
+  --color-ink: #1c2117;
+  --color-ink-soft: #464d3b;
+  --color-ink-mute: #626853;
+  --color-line: #d2d3bc;
+  /* light text on colour, photos and lacquer — the same in both themes */
+  --color-cream: #f7f5ec;
+
+  --color-matcha-50: #f2f7ea;
+  --color-matcha-100: #e3eed2;
+  --color-matcha-300: #b0cf8c;
+  --color-matcha-500: #5f8b2e;
+  --color-matcha-600: #4a6e22;
+  --color-matcha-700: #36521a;
+
+  --color-turmeric-100: #fbefcc;
+  --color-turmeric-300: #f3cd63;
+  --color-turmeric-400: #ecb52f;
+  --color-turmeric-500: #d99a12;
+
+  --color-herb-100: #d8e8e1;
+  --color-herb-300: #96c2b2;
+  --color-herb-500: #2f7565;
+  --color-herb-600: #255f52;
+  --color-herb-700: #1a443b;
+
+  --color-lacquer: #131b15;
+  --color-lacquer-2: #1e2a21;
+
+  --color-flag-red: #da251d;
+  --color-flag-yellow: #ffcd00;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --shadow-card: 0 1px 2px rgb(24 32 20 / 0.06), 0 8px 24px -12px rgb(24 32 20 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(24 32 20 / 0.06), 0 28px 48px -20px rgb(24 32 20 / 0.45);
+
+  --animate-marquee: marquee var(--marquee-duration, 48s) linear infinite;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes shimmer {
+    0% { opacity: 0.55; }
+    50% { opacity: 0.9; }
+    100% { opacity: 0.55; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -10px, 0) rotate(3deg); }
+  }
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+/* `dark:` utilities follow the class set by the theme boot script */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+/* ──────────────────────────────────────────────────────────────
+   Dark theme — "đêm trà", a green-black tea night. Surfaces and text swap roles,
+   accents brighten a touch to keep contrast on dark grounds.
+   Blocks that are dark in both themes (text over photos, lacquer
+   panels) carry `.fixed-tone`, which restores the light tokens
+   inside them so they render identically in either theme.
+   ────────────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --color-paper: #0f1410;
+  --color-paper-2: #161d17;
+  --color-paper-3: #202a21;
+  --color-ink: #edf0e4;
+  --color-ink-soft: #c3cbb5;
+  --color-ink-mute: #949f88;
+  --color-line: #2b372c;
+
+  --color-matcha-50: #1a2313;
+  --color-matcha-100: #243219;
+  --color-matcha-300: #587a37;
+  --color-matcha-500: #6a9a3e;
+  --color-matcha-600: #a3cb7c;
+  --color-matcha-700: #c9e2ad;
+
+  --color-turmeric-100: #382c12;
+  --color-turmeric-500: #e8ad2c;
+
+  --color-herb-100: #14241f;
+  --color-herb-500: #5aa58f;
+  --color-herb-600: #6db5a0;
+  --color-herb-700: #a6d4c5;
+
+  --color-lacquer: #090d0a;
+  --color-lacquer-2: #141b15;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 48px -20px rgb(0 0 0 / 0.75);
+}
+
+.dark .fixed-tone {
+  --color-paper: #f3f1e7;
+  --color-paper-2: #e9e8d9;
+  --color-paper-3: #dcdcc8;
+  --color-ink: #1c2117;
+  --color-ink-soft: #464d3b;
+  --color-ink-mute: #626853;
+  --color-line: #d2d3bc;
+
+  --color-matcha-50: #f2f7ea;
+  --color-matcha-100: #e3eed2;
+  --color-matcha-300: #b0cf8c;
+  --color-matcha-500: #5f8b2e;
+  --color-matcha-600: #4a6e22;
+  --color-matcha-700: #36521a;
+
+  --color-turmeric-100: #fbefcc;
+  --color-turmeric-500: #d99a12;
+
+  --color-herb-100: #d8e8e1;
+  --color-herb-500: #2f7565;
+  --color-herb-600: #255f52;
+  --color-herb-700: #1a443b;
+
+  --color-lacquer: #131b15;
+  --color-lacquer-2: #1e2a21;
+}
+
+/* Theme switch: flip every surface in one frame instead of staggered fades */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Scrollbars — a slim floating pill on a clear track, tinted from the
+     theme tokens so it follows light/dark. Chromium/Safari get the shaped
+     thumb; Firefox (no ::-webkit-scrollbar) gets the standard thin bar. */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-color: color-mix(in oklab, var(--color-ink) 24%, transparent);
+    min-height: 48px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: color-mix(in oklab, var(--color-ink) 42%, transparent);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--color-matcha-500);
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  /* scrolling panels that stay dark in both themes (mobile menu, lightbox) */
+  .fixed-tone::-webkit-scrollbar-thumb {
+    background-color: rgb(247 245 236 / 0.22);
+  }
+  .fixed-tone::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(247 245 236 / 0.4);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--color-ink) 28%, transparent) transparent;
+    }
+  }
+
+  ::selection {
+    background: var(--color-turmeric-300);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-matcha-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* Editorial display type with optical sizing */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+    letter-spacing: -0.025em;
+    line-height: 0.92;
+  }
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  /* Mask for line/word reveal animations. The display face sits on a 0.92
+     line-height, so Vietnamese stacked marks (ầ, ễ, ỗ) rise above the line
+     box and descenders (g, y) drop below it: pad the clip box out and pull
+     the margins back so layout is unchanged but nothing gets cut. */
+  .reveal-mask {
+    overflow: hidden;
+    padding-top: 0.18em;
+    padding-bottom: 0.28em;
+    margin-top: -0.18em;
+    margin-bottom: -0.28em;
+  }
+
+  .eyebrow {
+    @apply text-[0.7rem] font-semibold tracking-[0.22em] uppercase;
+  }
+
+  /* Page backdrop — one fixed layer behind every page (see root.tsx).
+     Light: "matcha & giấy dó" — rice paper with soft glows of matcha,
+     turmeric and jade. Dark: "đêm trà" — green-black tea night.
+     Over it sits a faint hoa thị motif (the interlocking circles of
+     Vietnamese ceramics and wood carving) that fades out from the top
+     corner, plus fine paper grain. Pure CSS, painted once. */
+  .page-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(54rem 40rem at 4% -8%, color-mix(in oklab, var(--color-matcha-300) 46%, transparent), transparent 70%),
+      radial-gradient(42rem 34rem at 104% 6%, color-mix(in oklab, var(--color-turmeric-300) 28%, transparent), transparent 70%),
+      radial-gradient(60rem 44rem at 76% 110%, color-mix(in oklab, var(--color-herb-300) 34%, transparent), transparent 72%),
+      radial-gradient(36rem 30rem at -6% 78%, color-mix(in oklab, var(--color-matcha-100) 80%, transparent), transparent 70%),
+      var(--color-paper);
+  }
+  .page-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%2336521a' stroke-opacity='.13'%3E%3Ccircle r='28'/%3E%3Ccircle cx='56' r='28'/%3E%3Ccircle cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%2336521a' fill-opacity='.13' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    -webkit-mask-image:
+      radial-gradient(60rem 40rem at 100% 0%, #000 0%, transparent 72%),
+      radial-gradient(44rem 32rem at 0% 100%, rgb(0 0 0 / 0.55) 0%, transparent 70%);
+    mask-image:
+      radial-gradient(60rem 40rem at 100% 0%, #000 0%, transparent 72%),
+      radial-gradient(44rem 32rem at 0% 100%, rgb(0 0 0 / 0.55) 0%, transparent 70%);
+  }
+  .page-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .08 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .page-backdrop {
+    background:
+      radial-gradient(54rem 40rem at 4% -8%, color-mix(in oklab, var(--color-matcha-500) 22%, transparent), transparent 70%),
+      radial-gradient(42rem 34rem at 104% 6%, color-mix(in oklab, var(--color-turmeric-500) 9%, transparent), transparent 70%),
+      radial-gradient(60rem 44rem at 76% 110%, color-mix(in oklab, var(--color-herb-500) 16%, transparent), transparent 72%),
+      radial-gradient(36rem 30rem at -6% 78%, color-mix(in oklab, var(--color-matcha-300) 14%, transparent), transparent 70%),
+      var(--color-paper);
+  }
+  .dark .page-backdrop::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a3cb7c' stroke-opacity='.085'%3E%3Ccircle r='28'/%3E%3Ccircle cx='56' r='28'/%3E%3Ccircle cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%23a3cb7c' fill-opacity='.085' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .dark .page-backdrop::after {
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
+  }
+
+  /* Paper grain overlay — a static SVG noise, no runtime cost */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .dark .grain::after {
+    opacity: 0.6;
+    mix-blend-mode: soft-light;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .09 0 0 0 0 .05 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Map attribution & controls tuned to the palette */
+  .maplibregl-ctrl-attrib {
+    font-family: var(--font-sans);
+    font-size: 10px !important;
+  }
+  .maplibregl-ctrl-group {
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-card) !important;
+  }
+  .dark .maplibregl-ctrl-group,
+  .dark .maplibregl-ctrl-attrib {
+    background: var(--color-paper-2) !important;
+    color: var(--color-ink-soft);
+  }
+  .dark .maplibregl-ctrl-attrib a {
+    color: var(--color-ink-soft) !important;
+  }
+  .dark .maplibregl-ctrl-group button + button {
+    border-top-color: var(--color-line) !important;
+  }
+  .dark .maplibregl-ctrl-icon,
+  .dark .maplibregl-ctrl-attrib-button {
+    filter: invert(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
